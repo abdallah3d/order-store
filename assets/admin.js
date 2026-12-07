@@ -66,7 +66,7 @@ async function boot(){
 function route(){
   const v = (location.hash.slice(1) || 'home').split('/')[0];
   const n = NAV.find(x => x[0] === v); const view = n && (!n[2] || can(n[2])) ? v : 'home';
-  VIEW = view; $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.v === view));
+  closeModal(); VIEW = view; $$('.nav').forEach(a => a.classList.toggle('on', a.dataset.v === view));
   const m = $('#main'); if (!m) return; m.innerHTML = '<div class="empty">جاري التحميل…</div>'; scrollTo(0, 0);
   ({home, orders, menu, coupons, banks, settings, users, log, account})[view]().catch(e => { m.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
 }
